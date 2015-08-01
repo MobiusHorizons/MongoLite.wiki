@@ -10,3 +10,19 @@ For this reason, the following constraints should be met:
 * The database should be accessible by any number of processes at once safely. Furthermore, the accessing processes could be written in any language (ie, use os concurrency primatives for IPC). 
 
 
+#Design ideas.
+
+*Note:* Please feel free to edit/discuss this.
+
+###Naive approach 
+
+*(ie, please tell me how to do this better)*
+
+* for each collection, load the file if it exists, else create it.
+* memory map the file, and load the Bson document array using `bson_new_from_buffer`.
+    **concerns:** 
+    * this will not allow a collection to grow larger than the process available memory.
+* **writes** will lock the collection until the write is finished. 
+* **reads** won't wait for other reads, but will wait for writes to finish.
+
+
