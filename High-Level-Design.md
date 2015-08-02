@@ -22,7 +22,8 @@ For this reason, the following constraints should be met:
 * memory map the file, and load the Bson document array using `bson_new_from_buffer`.
     **concerns:** 
     * this will not allow a collection to grow larger than the process available memory.
-* **writes** will lock the collection until the write is finished. 
-* **reads** won't wait for other reads, but will wait for writes to finish.
+* **writes** will use exclusive locks. 
+* **reads** will use Shared Locks.
 
+(see [flock(2)](http://linux.die.net/man/2/flock) or [fcntl(2)](http://linux.die.net/man/2/fcntl) ) 
 
